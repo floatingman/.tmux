@@ -449,7 +449,7 @@ set -g @plugin 'wfxr/tmux-fzf-url'
 # Runs after Oh My Tmux finishes (background with delay) and watches for changes.
 # Uses Catppuccin Mocha (dark) / Catppuccin Latte (light).
 # Manual toggle: ~/.config/tmux/theme-sync.sh {dark|light|apply}
-run -b 'sleep 2 && ~/.config/tmux/theme-sync.sh apply && ~/.config/tmux/theme-sync.sh watch'
+run -b 'f="$HOME/.config/tmux/theme-sync.sh"; [ ! -x "$f" ] || { sleep 2 && "$f" apply && "$f" watch; }'
 
 # -- custom variables ----------------------------------------------------------
 
